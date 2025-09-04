@@ -1,0 +1,82 @@
+# Query: admin-dashboard.html
+# ContextLines: 1
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لوحة التحكم - الإدارة</title>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f4f6fa;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    .login-box {
+      margin-top: 100px;
+    }
+
+    input[type="password"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 200px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #164a70;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .dashboard {
+      display: none;
+      padding: 50px 20px;
+    }
+
+    .dashboard h2 {
+      color: #164a70;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- صفحة تسجيل الدخول -->
+  <div class="login-box" id="login-box">
+    <h2>🔐 الدخول إلى لوحة الإدارة</h2>
+    <input type="password" id="password" placeholder="أدخل كلمة المرور">
+    <button onclick="checkPassword()">دخول</button>
+  </div>
+
+  <!-- لوحة الإدارة -->
+  <div class="dashboard" id="dashboard">
+    <h2>📊 لوحة التحكم</h2>
+    <p>مرحبًا بك في لوحة الإدارة. هنا يمكنك عرض التقارير والإحصائيات.</p>
+    <ul>
+      <li>عدد الزوار اليوم: 154</li>
+      <li>عدد الطلبات الجديدة: 8</li>
+      <li>العملاء النشطين: 27</li>
+    </ul>
+  </div>
+
+  <script>
+    const correctPassword = "admin2025"; // ✅ عدل كلمة السر هنا
+
+    function checkPassword() {
+      const input = document.getElementById("password").value;
+      if (input === correctPassword) {
+        document.getElementById("login-box").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+      } else {
+        alert("كلمة المرور غير صحيحة!");
+      }
+    }
+  </script>
+</body>
+</html>
